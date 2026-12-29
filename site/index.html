@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud news search</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="search.js"></script>
+</head>
+<body>
+<h1>Cloud news search</h1>
+<form role="search">
+  <input type="search" id="query" aria-label="Search news titles" placeholder="Search titles by whole words, such as s3" autocomplete="off" autofocus>
+  <fieldset id="providers">
+    <legend>Providers</legend>
+    <label><input type="checkbox" value="aws" checked> AWS</label>
+    <label><input type="checkbox" value="azure" checked> Azure</label>
+    <label><input type="checkbox" value="gcp" checked> GCP</label>
+    <label><input type="checkbox" value="oci" checked> OCI</label>
+  </fieldset>
+</form>
+<p id="status" role="status">Loading news...</p>
+<ol id="results"></ol>
+<button id="more" type="button" hidden>Show more</button>
+</body>
+</html>

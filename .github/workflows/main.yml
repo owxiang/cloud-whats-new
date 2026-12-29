@@ -1,0 +1,62 @@
+name: Update news
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-news
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r requirements.txt
+      - run: python -m unittest discover scripts
+      - id: fetch
+        continue-on-error: true
+        run: python scripts/update.py
+      - name: Commit news
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data news archive
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: update news'
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+    outputs:
+      fetch: ${{ steps.fetch.outcome }}
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Report failed providers
+        if: needs.update.outputs.fetch == 'failure'
+        run: |
+          echo 'At least 1 provider failed. See the fetch step in the update job.'
+          exit 1
