@@ -2,7 +2,13 @@ import re
 from datetime import date
 from itertools import groupby
 
-PROVIDER_NAMES = {'aws': 'AWS', 'azure': 'Azure', 'gcp': 'GCP', 'oci': 'OCI'}
+PROVIDER_NAMES = {
+    'aws': 'AWS',
+    'azure': 'Azure',
+    'gcp': 'GCP',
+    'oci': 'OCI',
+    'cloudflare': 'Cloudflare',
+}
 SEARCH_URL = 'https://owxiang.github.io/cloud-whats-new/'
 
 

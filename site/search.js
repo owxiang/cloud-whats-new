@@ -1,5 +1,11 @@
 const PAGE_SIZE = 100;
-const PROVIDER_NAMES = { aws: 'AWS', azure: 'Azure', gcp: 'GCP', oci: 'OCI' };
+const PROVIDER_NAMES = {
+  aws: 'AWS',
+  azure: 'Azure',
+  gcp: 'GCP',
+  oci: 'OCI',
+  cloudflare: 'Cloudflare',
+};
 const queryInput = document.querySelector('#query');
 const checkboxes = [...document.querySelectorAll('#providers input')];
 const statusText = document.querySelector('#status');

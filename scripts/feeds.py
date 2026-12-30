@@ -12,6 +12,7 @@ FEED_URLS = {
     'azure': 'https://www.microsoft.com/releasecommunications/api/v2/azure/rss',
     'gcp': 'https://cloud.google.com/feeds/gcp-release-notes.xml',
     'oci': 'https://docs.oracle.com/en-us/iaas/releasenotes/feed',
+    'cloudflare': 'https://developers.cloudflare.com/changelog/rss/index.xml',
 }
 TIMEOUT_SECONDS = 60
 INVISIBLE_CHARACTERS = re.compile(r'[\u200b\u200e\u200f\u2060\ufeff]')
