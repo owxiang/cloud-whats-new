@@ -13,9 +13,13 @@ FEED_URLS = {
     'gcp': 'https://cloud.google.com/feeds/gcp-release-notes.xml',
     'oci': 'https://docs.oracle.com/en-us/iaas/releasenotes/feed',
     'cloudflare': 'https://developers.cloudflare.com/changelog/rss/index.xml',
+    'alibaba': 'https://file-intl.alicdn.com/stmt/2/alibabacloud/notice/feed/1.0/en/rss',
 }
 TIMEOUT_SECONDS = 60
 INVISIBLE_CHARACTERS = re.compile(r'[\u200b\u200e\u200f\u2060\ufeff]')
+ALIBABA_MAINTENANCE = re.compile(
+    r'network upgrade|architecture upgrade|upgrade notice|notice of .*upgrade|vulnerability notice', re.IGNORECASE
+)
 
 
 class NewsItem(NamedTuple):
@@ -61,4 +65,6 @@ def entry_titles(provider, entry):
         return product_updates(entry.content[0].value if entry.get('content') else entry.get('summary', ''))
     if provider == 'azure':
         return [re.sub(r'^\[[^\]]+\]\s*', '', entry.title.replace('\\', ''))]
+    if provider == 'alibaba':
+        return [] if ALIBABA_MAINTENANCE.search(entry.title) else [entry.title]
     return [entry.title]

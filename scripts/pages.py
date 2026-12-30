@@ -8,6 +8,7 @@ PROVIDER_NAMES = {
     'gcp': 'GCP',
     'oci': 'OCI',
     'cloudflare': 'Cloudflare',
+    'alibaba': 'Alibaba',
 }
 SEARCH_URL = 'https://owxiang.github.io/cloud-whats-new/'
 

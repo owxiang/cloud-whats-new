@@ -37,6 +37,19 @@ class UpdateTest(unittest.TestCase):
         )
         self.assertEqual(parse_feed('azure', rss('[Launched] News', 'https://a/1'))[0][1], 'News')
 
+    def test_alibaba_maintenance_is_dropped(self):
+        feature = '[Upgrade] Certificate Management Service Now Supports Automatic Hosting'
+        self.assertEqual(parse_feed('alibaba', rss(feature, 'https://a/1'))[0].title, feature)
+        for title in (
+            '[Network Upgrade] Upgrades on Dec. 30, 2026(Supplement)',
+            '[Upgrade] Notice of Router upgrade in the Korea',
+            '[Upgrade] DataHub Saudi Arabia Public Cloud Architecture Upgrade',
+            'ApsaraMQ for MQTT January 2027 Upgrade Notice',
+            '[Vulnerability Notice] Node.js Memory Corruption',
+        ):
+            with self.subTest(title), self.assertRaises(ValueError):
+                parse_feed('alibaba', rss(title, 'https://a/1'))
+
     def test_bad_feeds_are_rejected(self):
         with self.assertRaises(ValueError):
             parse_feed('aws', b'<html>error</html>')
