@@ -1,0 +1,12 @@
+[
+["2026-12-18", "CORS support for E2-E3 endpoints", "https://techdocs.akamai.com/cloud-computing/changelog/dec-17-2026-cors-support-for-e2-e3-endpoints"],
+["2026-12-18", "Managed Databases adds private CA and Terraform and CLI support for Valkey", "https://techdocs.akamai.com/cloud-computing/changelog/dec-18-2026"],
+["2026-12-16", "Akamai Cloud Observability now GA", "https://techdocs.akamai.com/cloud-computing/changelog/dec-16-2026-akamai-cloud-observability-now-ga"],
+["2026-12-16", "Configurable RFC 1918 IPv4 prefixes for VPCs", "https://techdocs.akamai.com/cloud-computing/changelog/dec-16-2026-configurable-rfc-1918-ipv4-prefixes-for-vpcs"],
+["2026-12-15", "LKE Enterprise managed components no longer tolerate custom taints", "https://techdocs.akamai.com/cloud-computing/changelog/dec-15-2026-lke-enterprise-managed-components-no-longer-tolerate-custom-taints"],
+["2026-12-14", "Database-level metrics now available for PostgreSQL, MySQL, and Valkey", "https://techdocs.akamai.com/cloud-computing/changelog/dec-14-2026-database-metrics-postgresql-mysql-valkey"],
+["2026-12-14", "Monitoring metrics for Managed Databases", "https://techdocs.akamai.com/cloud-computing/changelog/dec-monitoring-dbaas"],
+["2026-12-08", "Expanded firewall protocol support", "https://techdocs.akamai.com/cloud-computing/changelog/dec-8-2026-expanded-firewall-protocol-support"],
+["2026-12-02", "LKE Enterprise Kubernetes v1.36 support", "https://techdocs.akamai.com/cloud-computing/changelog/dec-2-2026-lke-enterprise-kubernetes-v136-support"],
+["2026-11-18", "Monitoring for Linodes and Block Storage now LA", "https://techdocs.akamai.com/cloud-computing/changelog/nov-18-2026-monitoring-for-linodes-and-block-storage-la"]
+]
