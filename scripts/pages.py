@@ -10,6 +10,7 @@ PROVIDER_NAMES = {
     'cloudflare': 'Cloudflare',
     'alibaba': 'Alibaba',
     'akamai': 'Akamai',
+    'digitalocean': 'DigitalOcean',
 }
 SEARCH_URL = 'https://owxiang.github.io/cloud-whats-new/'
 

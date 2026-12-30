@@ -6,10 +6,11 @@ from pages import markdown_link
 from update import merge_items
 
 
-def rss(title, link):
+def rss(title, link, description=''):
     return (
         '<rss version="2.0"><channel><item>'
         f'<title>{title}</title><link>{link}</link>'
+        f'<description>{description}</description>'
         '<pubDate>Mon, 28 Dec 2026 23:30:00 GMT</pubDate>'
         '</item></channel></rss>'
     ).encode()
@@ -53,6 +54,17 @@ class UpdateTest(unittest.TestCase):
     def test_akamai_date_is_removed(self):
         items = parse_feed('akamai', rss('Dec 8, 2026 \u2014 Expanded firewall support', 'https://a/1'))
         self.assertEqual(items[0].title, 'Expanded firewall support')
+
+    def test_digitalocean_title_comes_from_the_summary(self):
+        def title(description):
+            return parse_feed('digitalocean', rss('28 December 2026 (droplets, api)', 'https://a/1', description))[0].title
+
+        self.assertEqual(
+            title('This model is now available:\nBeam For more information, see the Models page.'),
+            'droplets, api: This model is now available: Beam.',
+        )
+        self.assertEqual(title('Fedora 43 has reached end of life. More text.'), 'droplets, api: Fedora 43 has reached end of life.')
+        self.assertEqual(title(''), '28 December 2026 (droplets, api)')
 
     def test_bad_feeds_are_rejected(self):
         with self.assertRaises(ValueError):

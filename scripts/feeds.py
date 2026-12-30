@@ -5,7 +5,7 @@ from typing import NamedTuple
 import feedparser
 import requests
 
-from gcp_release_notes import product_updates
+from gcp_release_notes import first_sentence, product_updates
 
 FEED_URLS = {
     'aws': 'https://aws.amazon.com/about-aws/whats-new/recent/feed/',
@@ -15,6 +15,7 @@ FEED_URLS = {
     'cloudflare': 'https://developers.cloudflare.com/changelog/rss/index.xml',
     'alibaba': 'https://file-intl.alicdn.com/stmt/2/alibabacloud/notice/feed/1.0/en/rss',
     'akamai': 'https://techdocs.akamai.com/cloud-computing/changelog.rss',
+    'digitalocean': 'https://docs.digitalocean.com/release-notes/index.xml',
 }
 TIMEOUT_SECONDS = 60
 INVISIBLE_CHARACTERS = re.compile(r'[\u200b\u200e\u200f\u2060\ufeff]')
@@ -71,4 +72,12 @@ def entry_titles(provider, entry):
         return [] if ALIBABA_MAINTENANCE.search(entry.title) else [entry.title]
     if provider == 'akamai':
         return [LEADING_DATE.sub('', entry.title)]
+    if provider == 'digitalocean':
+        return [digitalocean_title(entry)]
     return [entry.title]
+
+
+def digitalocean_title(entry):
+    products = re.search(r'\((.+)\)$', entry.title)
+    summary = first_sentence(re.split(r'\s+For more information', entry.get('summary', ''))[0])
+    return f'{products[1]}: {summary}' if products and summary else entry.title
