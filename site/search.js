@@ -6,6 +6,7 @@ const PROVIDER_NAMES = {
   oci: 'OCI',
   cloudflare: 'Cloudflare',
   alibaba: 'Alibaba',
+  akamai: 'Akamai',
 };
 const queryInput = document.querySelector('#query');
 const checkboxes = [...document.querySelectorAll('#providers input')];

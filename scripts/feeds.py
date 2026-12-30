@@ -14,12 +14,14 @@ FEED_URLS = {
     'oci': 'https://docs.oracle.com/en-us/iaas/releasenotes/feed',
     'cloudflare': 'https://developers.cloudflare.com/changelog/rss/index.xml',
     'alibaba': 'https://file-intl.alicdn.com/stmt/2/alibabacloud/notice/feed/1.0/en/rss',
+    'akamai': 'https://techdocs.akamai.com/cloud-computing/changelog.rss',
 }
 TIMEOUT_SECONDS = 60
 INVISIBLE_CHARACTERS = re.compile(r'[\u200b\u200e\u200f\u2060\ufeff]')
 ALIBABA_MAINTENANCE = re.compile(
     r'network upgrade|architecture upgrade|upgrade notice|notice of .*upgrade|vulnerability notice', re.IGNORECASE
 )
+LEADING_DATE = re.compile(r'^[A-Z][a-z]+ \d{1,2}, \d{4}\W+')
 
 
 class NewsItem(NamedTuple):
@@ -67,4 +69,6 @@ def entry_titles(provider, entry):
         return [re.sub(r'^\[[^\]]+\]\s*', '', entry.title.replace('\\', ''))]
     if provider == 'alibaba':
         return [] if ALIBABA_MAINTENANCE.search(entry.title) else [entry.title]
+    if provider == 'akamai':
+        return [LEADING_DATE.sub('', entry.title)]
     return [entry.title]

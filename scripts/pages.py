@@ -9,6 +9,7 @@ PROVIDER_NAMES = {
     'oci': 'OCI',
     'cloudflare': 'Cloudflare',
     'alibaba': 'Alibaba',
+    'akamai': 'Akamai',
 }
 SEARCH_URL = 'https://owxiang.github.io/cloud-whats-new/'
 

@@ -50,6 +50,10 @@ class UpdateTest(unittest.TestCase):
             with self.subTest(title), self.assertRaises(ValueError):
                 parse_feed('alibaba', rss(title, 'https://a/1'))
 
+    def test_akamai_date_is_removed(self):
+        items = parse_feed('akamai', rss('Dec 8, 2026 \u2014 Expanded firewall support', 'https://a/1'))
+        self.assertEqual(items[0].title, 'Expanded firewall support')
+
     def test_bad_feeds_are_rejected(self):
         with self.assertRaises(ValueError):
             parse_feed('aws', b'<html>error</html>')
