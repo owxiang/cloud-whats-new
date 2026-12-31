@@ -1,6 +1,8 @@
 [
+["2026-12-30", "Knowledge Catalog: Nine additional Google-contributed, self-hosted open source connectors are available in Knowledge Catalog.", "https://docs.cloud.google.com/release-notes#December_30_2026"],
 ["2026-12-29", "Firestore in Datastore mode: Requests tags are available for Datastore.", "https://docs.cloud.google.com/release-notes#December_29_2026"],
 ["2026-12-29", "Firestore with MongoDB compatibility: Requests tags are available for Firestore with MongoDB compatibility.", "https://docs.cloud.google.com/release-notes#December_29_2026"],
+["2026-12-29", "SAP on Google Cloud: BigQuery Connector for SAP version 2.16.", "https://docs.cloud.google.com/release-notes#December_29_2026"],
 ["2026-12-26", "Gemini Enterprise Agent Platform: The x-goog-request-id HTTP response header is generally available in Gemini Enterprise Agent Platform for Gemini API generateContent backend responses and streamGenerateContent backend errors...", "https://docs.cloud.google.com/release-notes#December_26_2026"],
 ["2026-12-24", "Managed Service for Apache Spark: Managed Service for Apache Spark (formerly Dataproc on Compute Engine) cluster image versions 2.3.43, 3.0.9, and 4.0.4 address the Node.js 26.x vulnerability CVE-2026-143945 by pinning Conda and...", "https://docs.cloud.google.com/release-notes#December_24_2026"],
 ["2026-12-24", "Managed Service for Apache Spark: Managed Service for Apache Spark (formerly Dataproc on Compute Engine) cluster image versions 2.3.43, 3.0.9, and 4.0.4 remove residual image-build hostname entries from /etc/hostname and /etc/hosts...", "https://docs.cloud.google.com/release-notes#December_24_2026"],

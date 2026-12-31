@@ -1,6 +1,5 @@
-# GCP - 29 December 2026
+# GCP - 30 December 2026
 
 [Past news](../archive/gcp/README.md) | [Search](https://owxiang.github.io/cloud-whats-new/?provider=gcp)
 
-- [Firestore in Datastore mode: Requests tags are available for Datastore.](https://docs.cloud.google.com/release-notes#December_29_2026)
-- [Firestore with MongoDB compatibility: Requests tags are available for Firestore with MongoDB compatibility.](https://docs.cloud.google.com/release-notes#December_29_2026)
+- [Knowledge Catalog: Nine additional Google-contributed, self-hosted open source connectors are available in Knowledge Catalog.](https://docs.cloud.google.com/release-notes#December_30_2026)
