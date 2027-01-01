@@ -1,4 +1,5 @@
 [
+["2026-12-31", "Basin SQL, Basin - Basin SQL adds IP address and hash functions", "https://developers.cloudflare.com/changelog/post/2026-12-31-ip-address-and-hash-functions/"],
 ["2026-12-30", "Cloudflare One, Access - Post-quantum JWT signing in Cloudflare Access (beta)", "https://developers.cloudflare.com/changelog/post/2026-12-30-access-post-quantum-jwt-signing/"],
 ["2026-12-24", "Cache - Cache files up to 200 GB with Origin Range Requests on Enterprise plans", "https://developers.cloudflare.com/changelog/post/2026-12-22-origin-range-requests-200-gb/"],
 ["2026-12-23", "Workers - Build and run gRPC APIs directly on Cloudflare Workers", "https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/"],

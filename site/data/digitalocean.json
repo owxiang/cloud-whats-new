@@ -1,4 +1,5 @@
 [
+["2026-12-31", "inference: The following Moonshot AI model is now available on DigitalOcean Inference for serverless inference: Kimi K3.2 Flash.", "https://docs.digitalocean.com/notes/2026/inference-kimi-k3-2-flash-model/"],
 ["2026-12-21", "inference: The following Anthropic model is now available on DigitalOcean Inference for serverless inference: Claude Opus 5.6.", "https://docs.digitalocean.com/notes/2026/inference-claude-opus-5-6-model/"],
 ["2026-12-21", "inference: The following Anthropic model is now available on DigitalOcean Inference for serverless inference: Claude Sonnet 5.6.", "https://docs.digitalocean.com/notes/2026/inference-claude-sonnet-5-6-model/"],
 ["2026-12-18", "api, teams: You can now retrieve your team’s effective resource limits with the DigitalOcean API.", "https://docs.digitalocean.com/notes/2026/api-team-resource-limits/"],
